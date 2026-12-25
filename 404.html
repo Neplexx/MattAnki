@@ -2,7 +2,7 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <meta id="app-viewport" name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta id="app-viewport" name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0b0a14" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="icon" type="image/png" sizes="512x512" href="/icon-RS.png?v=2" />
@@ -14,48 +14,88 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="MattAnki" />
     <meta name="application-name" content="MattAnki" />
+    <script>
+      (function () {
+        try {
+          var isApp = /^\/app(\/|$)/.test(location.pathname);
+          var t = isApp ? localStorage.getItem('mattanki_theme') : 'obsidian';
+          var bgMap = {
+            obsidian: '#0b0a14',
+            midnight: '#080d1a',
+            amoled: '#000000',
+            light: '#f7f6fb',
+            paper: '#f6f1e7'
+          };
+          var valid = t && Object.prototype.hasOwnProperty.call(bgMap, t) ? t : 'obsidian';
+          document.documentElement.dataset.theme = valid;
+          document.documentElement.style.colorScheme = (valid === 'light' || valid === 'paper') ? 'light' : 'dark';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', bgMap[valid]);
+        } catch (e) {}
+      })();
+    </script>
     <style>
       html,
       body {
         background-color: #0b0a14;
+        color: #f8f7fc;
+      }
+      html[data-theme='midnight'],
+      html[data-theme='midnight'] body {
+        background-color: #080d1a;
+      }
+      html[data-theme='amoled'],
+      html[data-theme='amoled'] body {
+        background-color: #000000;
+      }
+      html[data-theme='light'],
+      html[data-theme='light'] body {
+        background-color: #f7f6fb;
+        color: #18162a;
+      }
+      html[data-theme='paper'],
+      html[data-theme='paper'] body {
+        background-color: #f6f1e7;
+        color: #2c241b;
       }
       ::selection {
-        background: rgba(124, 58, 237, 0.35);
-        color: #ffffff;
+        background: var(--accent-primary, #a855f7);
+        color: var(--text-on-accent, #ffffff);
       }
     </style>
-    <link href="/_app/immutable/entry/start.DWno3Rdo.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/CRmwJOZ6.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/DYHXh7ch.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/CN2Sbz5D.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/DUElazJu.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/BhRvq9ih.js" rel="modulepreload">
-		<link href="/_app/immutable/entry/app.BMBkAjFy.js" rel="modulepreload">
+    <link href="/_app/immutable/entry/start.EmABClPa.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/C9pYR0zW.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DpUUFqdd.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BHAgfEU8.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/D5p_MHuO.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DkMhOH7U.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/app.rLhTFzCJ.js" rel="modulepreload">
 		<link href="/_app/immutable/chunks/Dp1pzeXC.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/SYzAL08n.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/BcS8g70G.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/Dh_wuqfi.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/0NBeEkpx.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/BU--qFQy.js" rel="modulepreload">
-		<link href="/_app/immutable/nodes/0.BVx4XOmQ.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/D-TEZzCo.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/kYcdFuCK.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/D6uwOvsD.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/B-8u6pqg.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BXYmiHT4.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/7ElFGAKY.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/xBJ6myNJ.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/0.CrrH8ElK.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BXvP2VjY.js" rel="modulepreload">
 		
-		<link href="/_app/immutable/assets/0.CFHc7knf.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/0.wUWwQaE1.css" rel="stylesheet">
   </head>
   <body data-sveltekit-preload-data="hover">
     <div style="display: contents">
       
 			<script>
 				{
-					__sveltekit_e106dy = {
+					__sveltekit_1xu53sp = {
 						base: ""
 					};
 
 					const element = document.currentScript.parentElement;
 
 					Promise.all([
-						import("/_app/immutable/entry/start.DWno3Rdo.js"),
-						import("/_app/immutable/entry/app.BMBkAjFy.js")
+						import("/_app/immutable/entry/start.EmABClPa.js"),
+						import("/_app/immutable/entry/app.rLhTFzCJ.js")
 					]).then(([kit, app]) => {
 						kit.start(app, element);
 					});

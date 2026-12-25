@@ -1,0 +1,1 @@
+const r="deterministic",n="mattanki_default_srs_mode";function o(e){return e==="fsrs"?"fsrs":"deterministic"}function s(){if(typeof localStorage>"u")return r;const e=localStorage.getItem(n);return o(e)}function a(e){const t=o(e);return typeof localStorage<"u"&&localStorage.setItem(n,t),t}export{r as D,s as g,a as s};
